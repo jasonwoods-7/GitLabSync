@@ -42,9 +42,8 @@ public class GitLabGatewayTests
         using var _ = Recording.Start();
 
         using var server = new GitLabConfig()
-            .WithProjectOfFullPath(
-                "group/project",
-                configure: p => p.WithUserPermission("user", accessLevel)
+            .WithProjectOfFullPath("group/project", configure: p =>
+                p.WithUserPermission("user", accessLevel)
             )
             .BuildServer();
         using var gateway = new GitLabGateway(
@@ -145,9 +144,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -179,16 +177,13 @@ public class GitLabGatewayTests
 
         using var server = new GitLabConfig()
             .WithUser("user", isDefault: true)
-            .WithProjectOfFullPath(
-                "group/project",
-                configure: p =>
+            .WithProjectOfFullPath("group/project", configure: p =>
+            {
+                if (title is not null)
                 {
-                    if (title is not null)
-                    {
-                        p.WithMergeRequest(title: title);
-                    }
+                    p.WithMergeRequest(title: title);
                 }
-            )
+            })
             .BuildServer();
         var gateway = new GitLabGateway(
             server.CreateClient(),
@@ -215,13 +210,11 @@ public class GitLabGatewayTests
                 id: 1,
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                            "Initial commit",
-                            configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                            c.WithFile("readme.md", "Hello, World!")
                         )
-                        .WithCommit(
-                            "Second commit",
-                            configure: c => c.WithFile("subFolder/hello.txt", "Hello, World!")
+                        .WithCommit("Second commit", configure: c =>
+                            c.WithFile("subFolder/hello.txt", "Hello, World!")
                         )
             )
             .BuildServer();
@@ -253,11 +246,9 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c =>
-                            c.WithFile("readme.md", "my readme")
-                                .WithFile("subFolder/hello.txt", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "my readme")
+                            .WithFile("subFolder/hello.txt", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -288,11 +279,9 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c =>
-                            c.WithFile("readme.md", "my readme")
-                                .WithFile("subFolder/hello.txt", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "my readme")
+                            .WithFile("subFolder/hello.txt", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -323,9 +312,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -356,9 +344,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -389,9 +376,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -422,11 +408,9 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c =>
-                            c.WithFile("readme.md", "Hello, World!")
-                                .WithFile("subFolder/hello.txt", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
+                            .WithFile("subFolder/hello.txt", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -457,9 +441,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -490,9 +473,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -525,9 +507,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -583,13 +564,10 @@ public class GitLabGatewayTests
 
         using var server = new GitLabConfig()
             .WithUser("user", isDefault: true)
-            .WithProjectOfFullPath(
-                "group/project",
-                configure: project =>
-                    project.WithCommit(
-                        "Initial commit",
-                        configure: commit => commit.WithFile("directory/.gitkeep")
-                    )
+            .WithProjectOfFullPath("group/project", configure: project =>
+                project.WithCommit("Initial commit", configure: commit =>
+                    commit.WithFile("directory/.gitkeep")
+                )
             )
             .BuildServer();
         var client = server.CreateClient();
@@ -624,9 +602,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -656,9 +633,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -701,9 +677,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -760,11 +735,9 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c =>
-                            c.WithFile("readme.md", "Hello, World!")
-                                .WithFile(".github/CODEOWNERS", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
+                            .WithFile(".github/CODEOWNERS", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -832,18 +805,16 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, world!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, world!")
                     )
             )
             .WithProjectOfFullPath(
                 "group/project2",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -886,22 +857,19 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                            "Initial commit",
-                            configure: c => c.WithFile("readme.md", "Hello, world!")
+                    p.WithCommit("Initial commit", configure: c =>
+                            c.WithFile("readme.md", "Hello, world!")
                         )
-                        .WithCommit(
-                            "Add script",
-                            configure: c => c.WithFile("bin/hello.sh", "Hello, World!")
+                        .WithCommit("Add script", configure: c =>
+                            c.WithFile("bin/hello.sh", "Hello, World!")
                         )
             )
             .WithProjectOfFullPath(
                 "group/project2",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Add script",
-                        configure: c => c.WithFile("bin/hello.sh", "echo 'Hello, World!'")
+                    p.WithCommit("Add script", configure: c =>
+                        c.WithFile("bin/hello.sh", "echo 'Hello, World!'")
                     )
             )
             .BuildServer();
@@ -950,9 +918,8 @@ public class GitLabGatewayTests
                 "owner/group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();
@@ -1004,9 +971,8 @@ public class GitLabGatewayTests
                 "group/project",
                 addDefaultUserAsMaintainer: true,
                 configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("readme.md", "Hello, World!")
+                    p.WithCommit("Initial commit", configure: c =>
+                        c.WithFile("readme.md", "Hello, World!")
                     )
             )
             .BuildServer();

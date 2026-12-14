@@ -20,26 +20,23 @@ sealed class Commit : ICommit
 
         var tree = repositoryClient
             .GetTreeAsync(new() { Ref = commitSha })
-            .Aggregate(
-                new NewTree(""),
-                (nt, ct) =>
-                {
-                    nt.Tree.Add(
-                        ct.Mode,
-                        ct.Name,
-                        ct.Id.ToString(),
-                        ct.Type switch
-                        {
-                            ObjectType.blob => TreeType.Blob,
-                            ObjectType.tree => TreeType.Tree,
-                            ObjectType.commit => throw new NotImplementedException(),
-                            _ => throw new InvalidOperationException(),
-                        }
-                    );
+            .Aggregate(new NewTree(""), (nt, ct) =>
+            {
+                nt.Tree.Add(
+                    ct.Mode,
+                    ct.Name,
+                    ct.Id.ToString(),
+                    ct.Type switch
+                    {
+                        ObjectType.blob => TreeType.Blob,
+                        ObjectType.tree => TreeType.Tree,
+                        ObjectType.commit => throw new NotImplementedException(),
+                        _ => throw new InvalidOperationException(),
+                    }
+                );
 
-                    return nt;
-                }
-            );
+                return nt;
+            });
 
         var treeSha = await GitHashHelper.GetTreeHash(tree);
 

@@ -14,25 +14,15 @@ public class RepoSyncTests
         // Arrange
         using var server = new GitLabConfig()
             .WithUser("user", isDefault: true)
-            .WithProjectOfFullPath(
-                "group/source",
-                addDefaultUserAsMaintainer: true,
-                configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c =>
-                            c.WithFile("readme.md", "Hello, World!")
-                                .WithFile("ignored.txt", "Ignore me!")
-                    )
+            .WithProjectOfFullPath("group/source", addDefaultUserAsMaintainer: true, configure: p =>
+                p.WithCommit("Initial commit", configure: c =>
+                    c.WithFile("readme.md", "Hello, World!").WithFile("ignored.txt", "Ignore me!")
+                )
             )
-            .WithProjectOfFullPath(
-                "group/target",
-                addDefaultUserAsMaintainer: true,
-                configure: p =>
-                    p.WithCommit(
-                        "Initial commit",
-                        configure: c => c.WithFile("placeholder.txt", "placeholder")
-                    )
+            .WithProjectOfFullPath("group/target", addDefaultUserAsMaintainer: true, configure: p =>
+                p.WithCommit("Initial commit", configure: c =>
+                    c.WithFile("placeholder.txt", "placeholder")
+                )
             )
             .BuildServer();
 

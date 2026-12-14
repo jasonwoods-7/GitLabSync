@@ -39,6 +39,10 @@ jobs:
         SEM_VER: ${{ steps.semantic.outputs.new_release_version }}
     - name: Restore dependencies
       run: dotnet restore
+    - name: csharpier check
+      run: |
+        dotnet tool restore
+        dotnet csharpier check .
     - name: Build
       run: dotnet build -c Release --no-restore -p:VersionPrefix=${{ steps.version.outputs.num }}
     - name: Test
