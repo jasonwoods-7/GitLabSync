@@ -298,14 +298,11 @@ sealed class GitLabGateway(IGitLabClient client, ILogger logger) : IGitProviderG
 
         client
             .GetRepository(await client.GetProjectId(owner, repository))
-            .GetRawBlob(
-                sha,
-                s =>
-                {
-                    using var fs = File.Create(blobPath);
-                    s.CopyTo(fs);
-                }
-            );
+            .GetRawBlob(sha, s =>
+            {
+                using var fs = File.Create(blobPath);
+                s.CopyTo(fs);
+            });
     }
 
     public async Task<string> CreateBranch(

@@ -336,8 +336,7 @@ sealed class Syncer : IDisposable
         // Step 2: ensure upstream
         var remotes = repository.Network.Remotes;
         var originRemote = remotes["origin"];
-        var upstreamRemote =
-            remotes["upstream"]
+        var upstreamRemote = remotes["upstream"]
             ?? remotes.Add("upstream", $"https://github.com/{root.Owner}/{root.Repository}");
 
         LibGit2Sharp.Commands.Fetch(
@@ -350,16 +349,13 @@ sealed class Syncer : IDisposable
 
         // Step 3: create local branch
         var tempBranch = repository.Branches.Add(temporaryBranchName, "HEAD");
-        repository.Branches.Update(
-            tempBranch,
-            b =>
-            {
-                b.Remote = originRemote.Name;
-                b.UpstreamBranch = tempBranch.CanonicalName;
-                //b.Upstream = $"refs/heads/{temporaryBranchName}";
-                //b.UpstreamBranch = $""
-            }
-        );
+        repository.Branches.Update(tempBranch, b =>
+        {
+            b.Remote = originRemote.Name;
+            b.UpstreamBranch = tempBranch.CanonicalName;
+            //b.Upstream = $"refs/heads/{temporaryBranchName}";
+            //b.UpstreamBranch = $""
+        });
 
         LibGit2Sharp.Commands.Checkout(repository, tempBranch);
 
